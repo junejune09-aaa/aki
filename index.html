@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For you</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<main>
+  <section class="step">
+    <svg id="bloom" viewBox="0 0 220 260" aria-hidden="true">
+      <path class="soil" d="M35 238Q110 212 185 238Q110 256 35 238Z"/>
+      <ellipse class="seed" cx="110" cy="230" rx="5" ry="7"/>
+      <path class="stem" pathLength="1" d="M110 230C92 190 128 140 110 80"/>
+      <g transform="translate(108 178)"><path class="leaf" d="M0 0C-18-32-52-24-64-12C-44 10-16 12 0 0L-52-11"/></g>
+      <g transform="translate(114 146)"><path class="leaf late" d="M0 0C16-32 50-28 62-18C46 8 18 12 0 0L50-16"/></g>
+      <g id="flower" transform="translate(110 80)"></g>
+    </svg>
+    <p id="date"></p>
+    <h1 id="hello"></h1>
+    <p id="welcome"></p>
+    <button class="btn next late-btn" data-t="open"></button>
+  </section>
+
+  <section class="step" hidden>
+    <h2 id="cakeWish"></h2>
+    <div class="cake"><div id="candles"></div><div class="tier top"></div><div class="tier"></div><div class="plate"></div></div>
+    <button class="btn next" id="cakeNext" hidden data-t="cont"></button>
+  </section>
+
+  <section class="step" hidden>
+    <h2 id="question"></h2>
+    <div id="options" class="stack"></div>
+    <p id="reply" aria-live="polite"></p>
+    <button class="btn next" id="quizNext" hidden data-t="cont"></button>
+  </section>
+
+  <section class="step" hidden>
+    <h2 data-t="letterTitle"></h2>
+    <button id="envelope" aria-label="Open the envelope"><span class="slip"></span><span class="pocket"></span><span class="flap"></span><span class="seal l"></span><span class="seal r"></span></button>
+    <p id="letter" hidden></p>
+    <button class="btn next" id="letterNext" hidden data-t="cont"></button>
+  </section>
+
+  <section class="step" hidden>
+    <h2 data-t="galleryTitle"></h2>
+    <div id="gallery"></div>
+    <button class="btn next" data-t="cont"></button>
+  </section>
+
+  <section class="step" hidden>
+    <h2 data-t="videoTitle"></h2>
+    <div id="player">
+      <button id="tape"><span class="label" data-t="tape"></span><span class="window"><i></i><i></i></span></button>
+      <div class="deck"></div>
+      <p data-t="videoHint"></p>
+    </div>
+    <div id="screen" hidden>
+      <video id="video" controls playsinline preload="auto"></video>
+      <div id="noVideo" class="placeholder" data-t="noVideo" hidden></div>
+    </div>
+    <button class="btn next" data-t="cont"></button>
+  </section>
+
+  <section class="step" hidden>
+    <h2 data-t="reasonsTitle"></h2>
+    <p data-t="reasonsHint"></p>
+    <div id="reasons" class="stack"></div>
+    <button class="btn next" id="reasonsNext" hidden data-t="cont"></button>
+  </section>
+
+  <section class="step" hidden>
+    <h2 data-t="giftTitle"></h2>
+    <div id="gifts"></div>
+    <p id="prize" aria-live="polite" data-t="giftHint"></p>
+    <button class="btn next" id="giftNext" hidden data-t="last"></button>
+  </section>
+
+  <section class="step" hidden>
+    <h1 id="finalTitle"></h1>
+    <p id="finalMessage"></p>
+    <p id="sign"></p>
+    <button class="btn" id="replay" data-t="replay"></button>
+  </section>
+</main>
+
+<div id="lightbox" role="dialog" aria-modal="true" hidden>
+  <button class="btn ghost" id="close">Close</button>
+  <div id="big"></div>
+  <p id="caption"></p>
+  <div><button class="btn ghost" id="prev">Previous</button> <button class="btn ghost" id="nextPhoto">Next</button></div>
+</div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
